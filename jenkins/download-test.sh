@@ -119,7 +119,7 @@ while IFS= read -r line || [ -n "$line" ]; do
     if [ "$tapFile" ]; then
       echo "not ok $testNumber Failed to download $file
   ---
-    URL - $fileUrl
+    URL: $fileUrl
   ...
 " >> "$tapFile"
     fi
@@ -137,8 +137,8 @@ while IFS= read -r line || [ -n "$line" ]; do
       if [ "$tapFile" ]; then
         echo "not ok $testNumber SHASUMS256 does not match for $file
   ---
-    Expected - $sha
-    Found - $calculatedSHA
+    Expected: $sha
+    Found: $calculatedSHA
   ...
 " >> "$tapFile"
       fi
