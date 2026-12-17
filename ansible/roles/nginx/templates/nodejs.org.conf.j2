@@ -79,8 +79,8 @@ server {
 }
 
 server {
-    listen *:443 default_server ssl http2 backlog=4096;
-    listen [::]:443 default_server ipv6only=on ssl http2 backlog=4096;
+    listen *:443 default_server ssl backlog=4096;
+    listen [::]:443 default_server ipv6only=on ssl backlog=4096;
     server_name nodejs.org;
 
     keepalive_timeout 60;
@@ -440,7 +440,7 @@ server {
 
 server {
     listen *:80;
-    listen *:443 ssl http2;
+    listen *:443 ssl;
     server_name www.nodejs.org;
 
     return 301 https://nodejs.org$request_uri;
@@ -448,7 +448,7 @@ server {
 
 server {
     listen *:80;
-    listen *:443 ssl http2;
+    listen *:443 ssl;
     server_name doc.nodejs.org docs.nodejs.org;
 
     return 301 https://nodejs.org/en/docs;
@@ -456,7 +456,7 @@ server {
 
 server {
     listen *:80;
-    listen *:443 ssl http2;
+    listen *:443 ssl;
     server_name api.nodejs.org;
 
     return 301 https://nodejs.org/api/;
@@ -464,7 +464,7 @@ server {
 
 server {
     listen *:80;
-    listen *:443 ssl http2;
+    listen *:443 ssl;
     server_name dist.nodejs.org;
 
     return 301 https://nodejs.org/dist/;
@@ -472,7 +472,7 @@ server {
 
 server {
     listen *:80;
-    listen *:443 ssl http2;
+    listen *:443 ssl;
     server_name foundation.nodejs.org;
 
     # these are 1:1 redirects from pages being served on the old foundation.nodejs.org to OpenJS Foundation website
@@ -488,7 +488,7 @@ server {
 
 server {
     listen *:80;
-    listen *:443 ssl http2;
+    listen *:443 ssl;
     server_name blog.nodejs.org;
 
     # These redirects are used for redirecting the old release versions from the old node.js blog to the current node.js website release blog category
