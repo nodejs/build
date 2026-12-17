@@ -151,7 +151,7 @@ hosts:
             ip: 169.54.115.60
             remote_env:
                 PATH: /opt/freeware/bin:/usr/bin:/etc:/usr/sbin:/usr/ucb:/usr/bin/X11:/sbin
-            server_jobs: 10
+            server_jobs: 8
         debian12-x64-1: {ip: 169.60.150.84, swap_file_size_mb: 4096}
         rhel8-ppc64_le-1: {ip: 169.54.113.162, build_test_v8: yes, server_jobs: 4, swap_file_size_mb: 4096}
         rhel8-ppc64_le-2: {ip: 169.54.115.59, build_test_v8: yes, server_jobs: 4, swap_file_size_mb: 4096}
