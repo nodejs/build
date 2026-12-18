@@ -14,7 +14,52 @@
   community.general.redhat_subscription:
     activationkey: "{{ secrets.rh_activationkey }}"
     org_id: "{{ secrets.rh_org }}"
+    rhsm_baseurl: https://cdn.redhat.com
+    rhsm_repo_ca_cert: /etc/rhsm/ca/redhat-uep.pem
+    server_hostname: subscription.rhsm.redhat.com
+    server_port: 443
+    server_prefix: /subscription
     state: present
+
+- name: IBM Cloud fix ups
+  block:
+    # This repository appears to be missing and result in errorslater on when
+    # running dnf operations. We currently don't need it so disable.
+    - name: Disable RHEL 10 repositories
+      community.general.rhsm_repository:
+        name:
+          - rhel-10-for-{{ ansible_architecture }}-supplementary-eus-rpms
+        state: disabled
+    # The IBM Cloud provided RHEL subscription is missing the codeready-builder
+    # repository entitlement, which is needed later in
+    # ansible\roles\baselayout\tasks\partials\repo\rhel10.yml.
+    - name: Look for codeready-builder repository
+      ansible.builtin.lineinfile:
+        dest: /etc/yum.repos.d/redhat.repo
+        regex: codeready-builder
+        state: absent
+      changed_when: false
+      check_mode: true
+      register: crb_available
+
+    # If codeready-builder isn't found, unregister the subscription and attempt
+    # to reregister with our Red Hat subscription.
+    - name: unregister Red Hat subscription
+      ansible.builtin.command: subscription-manager unregister
+      when: crb_available.found == 0
+    
+    - name: register Red Hat subscription
+      community.general.redhat_subscription:
+        activationkey: "{{ secrets.rh_activationkey }}"
+        org_id: "{{ secrets.rh_org }}"
+        rhsm_baseurl: https://cdn.redhat.com
+        rhsm_repo_ca_cert: /etc/rhsm/ca/redhat-uep.pem
+        server_hostname: subscription.rhsm.redhat.com
+        server_port: 443
+        server_prefix: /subscription
+        state: present
+      when: crb_available.found == 0
+  when: provider == 'ibm'
 
 - name: set up swap on Linux
   include_tasks: linux-swap.yml
