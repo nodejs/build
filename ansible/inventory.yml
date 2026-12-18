@@ -169,6 +169,7 @@ hosts:
         rhel9-x64-2: {ip: 169.60.150.83, swap_file_size_mb: 2048}
         rhel9-x64-3: {ip: 67.228.213.132, swap_file_size_mb: 4096}
         rhel10-x64-1: {ip: 161.156.81.179, user: vpcuser}
+        rhel10-x64-2: {ip: 158.176.6.85, user: vpcuser}
         ubuntu2404-x64-1: {ip: 52.117.26.4}
         # when adding, removing or changing the IPs for any
         # `jenkins-workspace-*` machine, remember to rerun
