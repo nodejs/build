@@ -84,10 +84,6 @@ hosts:
   - test:
 
     - azure:
-        msft-win10_vs2019-x64-1: {ip: nodejs.westeurope.cloudapp.azure.com}
-        msft-win10_vs2019-x64-2: {ip: nodejs.westus3.cloudapp.azure.com}
-        msft-win10_vs2019-x64-3: {ip: nodejs2.eastus.cloudapp.azure.com}
-        msft-win10_vs2019-x64-4: {ip: nodejs.westus3.cloudapp.azure.com}
         msft-win11_vs2022-arm64-1: {ip: nodejs.westeurope.cloudapp.azure.com}
         msft-win11_vs2022-arm64-2: {ip: nodejs2.eastus.cloudapp.azure.com}
         msft-win11_vs2022-arm64-3: {ip: nodejs.westeurope.cloudapp.azure.com}
@@ -96,8 +92,6 @@ hosts:
         msft-win11_vs2022-x64-2: {ip: nodejs.westus3.cloudapp.azure.com}
         msft-win11_vs2022-x64-3: {ip: nodejs2.eastus.cloudapp.azure.com}
         msft-win11_vs2022-x64-4: {ip: nodejs.westus3.cloudapp.azure.com}
-        msft-win2016_vs2017-x64-1: {ip: nodejs.westeurope.cloudapp.azure.com}
-        msft-win2016_vs2017-x64-2: {ip: nodejs.westus3.cloudapp.azure.com}
         # OpenJS Foundation Azure account
         ubuntu2404_docker-arm64-1: {ip: 4.242.42.14, user: nodejs}
         ubuntu2404_docker-arm64-2: {ip: 20.84.43.2, user: nodejs}
@@ -281,8 +275,6 @@ hosts:
         debian12-x64-1: {ip: 104.130.124.194, swap_file_size_mb: 4096}
         ubuntu2404-x64-1: {ip: 119.9.52.75, swap_file_size_mb: 4096, user: ubuntu}
         ubuntu2404-x64-2: {ip: 104.130.124.245, swap_file_size_mb: 4096, user: ubuntu}
-        win2016_vs2015-x64-1: {}
-        win2016_vs2015-x64-2: {}
         win2019_vs2019-x64-1: {}
         win2019_vs2019-x64-2: {}
         win2019_vs2019-x64-3: {}
