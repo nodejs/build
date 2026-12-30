@@ -28,7 +28,11 @@ import base64
 import os
 
 from ansible.module_utils.basic import AnsibleModule
-from Crypto.Cipher import DES3
+try:
+    from Crypto.Cipher import DES3
+except ImportError:
+    # Debian/Ubuntu python3-pycryptodome installs under the Cryptodome namespace.
+    from Cryptodome.Cipher import DES3
 from jinja2 import Environment
 try:
     import configparser  # Python 3
